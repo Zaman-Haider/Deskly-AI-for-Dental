@@ -71,17 +71,59 @@ section{padding:56px 0}.kicker{font-size:.78rem;letter-spacing:.16em;text-transf
 .vsl-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .vsl-head h3{margin:0;font-family:"Fraunces",serif;font-size:1.5rem}
 .live-tag{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
-.stage{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:20px;min-height:340px;padding:22px;position:relative;overflow:hidden}
-.scene{display:none}.scene.active{display:block;animation:fadeUp .55s ease both}
+.stagewrap{position:relative}
+.stage{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:20px;min-height:392px;padding:22px;position:relative;overflow:hidden}
+@media(max-width:560px){.stage{min-height:548px;padding:16px}}
+.scene{display:none}.scene.active{display:block;animation:sceneIn .6s cubic-bezier(.25,.8,.3,1) both}
+@keyframes sceneIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scene-title{font-family:"Fraunces",serif;font-size:1.25rem;margin-bottom:14px}
+.scene-flex{display:flex;gap:20px;align-items:center}
+@media(max-width:560px){.scene-flex{flex-direction:column;gap:10px}}
+.chars{display:flex;gap:10px;flex:none;align-items:flex-end}
+.char{width:126px;text-align:center}
+.char.wide{width:160px}
+@media(max-width:560px){.char{width:94px}.char.wide{width:134px}}
+.char svg{width:100%;height:auto;display:block;overflow:visible}
+.char .role{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;font-weight:800;margin-top:5px}
+.dialogue{flex:1;min-width:0;width:100%}
 .who{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:800;margin-bottom:6px}
 .bubble{background:#fff;color:#12211B;border-radius:16px 16px 16px 4px;padding:14px 16px;max-width:88%;margin-bottom:12px;font-size:1.02rem;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .bubble.ai{background:#DFF3E7;border-radius:16px 16px 4px 16px;margin-left:auto}
 .caption{margin-top:14px;background:rgba(255,255,255,.1);border-left:4px solid #7ED3A6;padding:12px 14px;border-radius:0 12px 12px 0;font-size:.98rem}
-.toast{margin-top:12px;background:#fff;color:#0E4A35;font-weight:700;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center}
-.controls{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.toast{margin-top:12px;background:#fff;color:#0E4A35;font-weight:700;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;opacity:0;animation:fadeUp .5s ease forwards}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.mouthtalk{transform-box:fill-box;transform-origin:center;animation:talk .26s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.shake{transform-box:fill-box;transform-origin:50% 20%;animation:shake .5s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.wave{transform-box:fill-box;transform-origin:center;opacity:0;animation:wave 1.7s ease-out infinite}
+.wave.w2{animation-delay:.6s}
+@keyframes wave{0%{transform:scale(.35);opacity:.95}70%{opacity:0}100%{transform:scale(2);opacity:0}}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.painpulse{animation:painp .9s ease-in-out infinite}
+@keyframes painp{0%,100%{opacity:.3}50%{opacity:1}}
+.slotpop{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .55s cubic-bezier(.2,1.5,.35,1) 3.6s forwards}
+.popd{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes pop{from{transform:scale(.25);opacity:0}to{transform:scale(1);opacity:1}}
+.typecursor{display:inline-block;width:2px;height:.95em;background:currentColor;vertical-align:-2px;margin-left:1px;animation:cursorblink .7s steps(1) infinite}
+@keyframes cursorblink{50%{opacity:0}}
+.starthint{position:absolute;inset:0;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(6,32,22,.48);border:0;border-radius:20px;color:#fff;font-family:inherit;font-size:1.18rem;font-weight:800;cursor:pointer;z-index:3}
+.starthint span{font-size:.86rem;font-weight:600;opacity:.88}
+.starthint.hide{display:none}
+.endcard{text-align:center;padding:24px 6px}
+.endring{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:#fff;color:#0E4A35;display:grid;place-items:center;animation:bob 3.2s ease-in-out infinite}
+.endcard h4{font-family:"Fraunces",serif;font-size:1.45rem;margin:0 0 8px}
+.endcard p{opacity:.88;max-width:430px;margin:0 auto 18px}
+.controls{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
 .playbtn{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#0E4A35;font-size:1.25rem;cursor:pointer;display:grid;place-items:center;flex:none}
-.progress{flex:1;min-width:160px;height:9px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;cursor:pointer}
+.ctrlbtn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.05rem;cursor:pointer;display:grid;place-items:center;flex:none}
+.ctrlbtn:hover{background:rgba(255,255,255,.12)}
+.progress{flex:1;min-width:120px;height:9px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;cursor:pointer}
 .progress i{display:block;height:100%;width:0;background:#7ED3A6;transition:width .3s linear}
 .chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chapter{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:9px 13px;border-radius:999px;font-weight:600;font-size:.85rem;cursor:pointer;min-height:40px}
@@ -159,11 +201,16 @@ footer{padding:36px 0 90px;color:var(--muted);font-size:.93rem}
 <p class="lead" style="margin-bottom:22px">This is exactly what a patient experiences — press play and watch a real-style call play out, scene by scene.</p>
 <div class="vsl">
 <div class="vsl-head"><h3>🎬 The 9:47 PM patient call</h3><span class="live-tag">● Animated demo — the live line is one tap below</span></div>
+<div class="stagewrap">
 <div class="stage" id="stage" aria-live="polite"></div>
+<button class="starthint" id="startHint" type="button">▶&ensp;Play the 60-second story<span>With sound effects — the ring, the chime, the booking ding</span></button>
+</div>
 <div class="controls">
 <button class="playbtn" id="playBtn" aria-label="Play or pause the demo">▶</button>
+<button class="ctrlbtn" id="restartBtn" type="button" aria-label="Restart the demo" title="Restart">↺</button>
 <div class="progress" id="progWrap" role="button" aria-label="Seek through demo"><i id="prog"></i></div>
 <span id="timeLabel" style="font-weight:700;font-size:.9rem">0:00 / 1:00</span>
+<button class="ctrlbtn" id="muteBtn" type="button" aria-label="Mute sound effects" aria-pressed="false" title="Sound effects on or off">🔊</button>
 </div>
 <div class="chapters" id="chapters"></div>
 <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
@@ -258,30 +305,83 @@ footer{padding:36px 0 90px;color:var(--muted);font-size:.93rem}
 <script>
 /* ---------- Theme toggle ---------- */
 (function(){var btn=document.getElementById('themeToggle');if(!btn)return;function sync(){var dark=document.documentElement.getAttribute('data-theme')==='dark';btn.setAttribute('aria-pressed',dark?'true':'false');var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.setAttribute('content',dark?'dark':'light');}sync();btn.addEventListener('click',function(){var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('deskly-theme',next);}catch(e){}sync();});})();
-/* ---------- VSL player ---------- */
+/* ---------- VSL player : character-animated story with sound effects ---------- */
+var SVG_PATIENT='<svg viewBox="0 0 140 150" aria-hidden="true"><circle cx="118" cy="16" r="8" fill="#F7E8B0"/><circle class="twinkle" cx="16" cy="14" r="2" fill="#DFF3E7"/><circle class="twinkle" cx="34" cy="27" r="1.6" fill="#DFF3E7" style="animation-delay:.7s"/><circle class="twinkle" cx="102" cy="36" r="1.6" fill="#DFF3E7" style="animation-delay:1.2s"/><g class="bob"><path d="M36 150 L36 120 Q36 94 70 94 Q104 94 104 120 L104 150 Z" fill="#5B84AE"/><rect x="62" y="79" width="16" height="18" rx="6" fill="#E9B98D"/><circle cx="70" cy="55" r="27" fill="#F2C29B"/><path d="M42 57 Q39 23 70 22 Q101 23 98 57 L89 57 Q93 38 70 37 Q47 38 51 57 Z" fill="#4A3226"/><path d="M43 52 h9 v32 q-9 3 -9 -7 Z" fill="#4A3226"/><circle class="blink" cx="60" cy="56" r="2.8" fill="#20302A"/><circle class="blink" cx="80" cy="56" r="2.8" fill="#20302A"/><path d="M63 68 Q70 72.5 77 68" stroke="#B4703F" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="65" rx="4.5" ry="2.8" fill="#E89B7A" opacity=".45"/><path d="M97 113 Q110 103 113 88" stroke="#5B84AE" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M101 107 Q117 95 113 66" stroke="#F2C29B" stroke-width="11" fill="none" stroke-linecap="round"/><g class="shake"><rect x="103" y="35" width="14" height="26" rx="4" fill="#16241D" transform="rotate(16 110 48)"/><rect x="106.6" y="40" width="7" height="15" rx="1.6" fill="#8FE3B4" transform="rotate(16 110 48)"/></g><circle class="wave" cx="126" cy="28" r="7" fill="none" stroke="#8FE3B4" stroke-width="2.5"/><circle class="wave w2" cx="126" cy="28" r="7" fill="none" stroke="#8FE3B4" stroke-width="2.5"/></g></svg>';
+var SVG_AI='<svg viewBox="0 0 140 150" aria-hidden="true"><g class="bob"><path d="M36 150 L36 120 Q36 94 70 94 Q104 94 104 120 L104 150 Z" fill="#2E9E77"/><circle cx="70" cy="124" r="10.5" fill="#FFFFFF"/><text x="70" y="128.5" text-anchor="middle" font-size="10" font-weight="800" fill="#17684C">AI</text><rect x="62" y="79" width="16" height="18" rx="6" fill="#9C6B3F"/><circle cx="70" cy="55" r="27" fill="#B07B4F"/><circle cx="70" cy="25" r="9" fill="#2B2118"/><path d="M43 57 Q42 27 70 26 Q98 27 97 57 Q90 40 70 39 Q50 40 43 57 Z" fill="#2B2118"/><path d="M41 52 Q41 23 70 23 Q99 23 99 52" stroke="#16241D" stroke-width="6" fill="none"/><rect x="34" y="47" width="12" height="19" rx="5.5" fill="#16241D"/><rect x="94" y="47" width="12" height="19" rx="5.5" fill="#16241D"/><path d="M100 66 Q100 83 81 84" stroke="#16241D" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="78" cy="84" r="4.2" fill="#16241D"/><circle class="blink" cx="60" cy="56" r="2.8" fill="#20302A"/><circle class="blink" cx="80" cy="56" r="2.8" fill="#20302A"/><ellipse class="mouthtalk" cx="70" cy="69" rx="5.5" ry="4" fill="#6E3418"/><ellipse cx="52" cy="65" rx="4.5" ry="2.8" fill="#8A5A30" opacity=".5"/><ellipse cx="88" cy="65" rx="4.5" ry="2.8" fill="#8A5A30" opacity=".5"/></g></svg>';
+var SVG_CAL='<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="25" y="37" width="114" height="102" rx="12" fill="rgba(0,0,0,.18)"/><rect x="18" y="28" width="114" height="102" rx="12" fill="#FFFFFF"/><path d="M18 41 Q18 28 31 28 L119 28 Q132 28 132 41 L132 55 L18 55 Z" fill="#17684C"/><text x="75" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" letter-spacing="2">THURSDAY</text><rect x="42" y="17" width="9" height="20" rx="4.5" fill="#0E4A35"/><rect x="99" y="17" width="9" height="20" rx="4.5" fill="#0E4A35"/><rect x="30" y="66" width="24" height="11" rx="3.5" fill="#DCE6DF"/><rect x="63" y="66" width="24" height="11" rx="3.5" fill="#DCE6DF"/><rect x="96" y="66" width="24" height="11" rx="3.5" fill="#DCE6DF"/><rect x="30" y="84" width="24" height="11" rx="3.5" fill="#DCE6DF"/><rect x="63" y="84" width="24" height="11" rx="3.5" fill="#EFF4F0"/><rect x="96" y="84" width="24" height="11" rx="3.5" fill="#DCE6DF"/><g class="slotpop"><rect x="28" y="103" width="94" height="25" rx="8" fill="#DFF3E7" stroke="#17684C" stroke-width="1.5"/><circle cx="43" cy="115.5" r="8" fill="#17684C"/><path d="M39.3 115.5 l2.6 2.6 l4.8 -5.4" stroke="#FFFFFF" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="57" y="119.5" font-size="11.5" font-weight="700" fill="#0E4A35">10:30 AM · Cleaning</text></g></svg>';
+var SVG_PAIN='<svg viewBox="0 0 140 150" aria-hidden="true"><g class="bob"><path d="M36 150 L36 120 Q36 94 70 94 Q104 94 104 120 L104 150 Z" fill="#D97B36"/><rect x="62" y="79" width="16" height="18" rx="6" fill="#7C4A26"/><circle cx="70" cy="55" r="27" fill="#8D5A3B"/><path d="M43 50 Q44 25 70 24 Q96 25 97 50 Q84 36 70 36 Q56 36 43 50 Z" fill="#1E1A16"/><path d="M49 47 l11 4" stroke="#1E1A16" stroke-width="2.6" stroke-linecap="round"/><path d="M91 47 l-11 4" stroke="#1E1A16" stroke-width="2.6" stroke-linecap="round"/><circle cx="59" cy="57" r="2.8" fill="#14100C"/><circle cx="81" cy="57" r="2.8" fill="#14100C"/><path d="M61 73 q4.5 -3.5 9 0 q4.5 3.5 9 0" stroke="#4A2A12" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M100 112 Q113 96 101 74" stroke="#8D5A3B" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="99" cy="68" r="10" fill="#8D5A3B"/><g class="painpulse" stroke="#FFB020" stroke-width="3.2" stroke-linecap="round"><path d="M113 40 l8 -8"/><path d="M119 54 h10"/><path d="M113 68 l8 7"/></g></g></svg>';
+var SVG_OWNER='<svg viewBox="0 0 140 150" aria-hidden="true"><g class="bob"><path d="M36 150 L36 118 Q36 94 70 94 Q104 94 104 118 L104 150 Z" fill="#FFFFFF"/><path d="M57 95 L70 117 L83 95 L83 105 L70 126 L57 105 Z" fill="#17684C"/><rect x="62" y="79" width="16" height="18" rx="6" fill="#E9B98D"/><circle cx="70" cy="55" r="27" fill="#F2C29B"/><path d="M43 50 Q44 25 70 24 Q96 25 97 50 Q84 37 70 37 Q56 37 43 50 Z" fill="#7A7A72"/><circle class="blink" cx="60" cy="56" r="2.8" fill="#20302A"/><circle class="blink" cx="80" cy="56" r="2.8" fill="#20302A"/><path d="M63 67 Q70 73 77 67" stroke="#B4703F" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M99 110 Q115 112 113 128" stroke="#F2C29B" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="101" y="112" width="17" height="28" rx="4" fill="#16241D" transform="rotate(-8 109 126)"/><rect x="104.6" y="117" width="10" height="17" rx="2" fill="#8FE3B4" transform="rotate(-8 109 126)"/><g class="popd" style="animation-delay:5.5s"><circle cx="121" cy="110" r="9.5" fill="#E4572E"/><text x="121" y="114.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">1</text></g></g></svg>';
 var scenes=[
-{t:0,title:"9:47 PM — the office is closed",html:'<div class="who">Patient · calling after hours</div><div class="bubble">“Hi… I know you\'re probably closed, but I really need a cleaning before my sister\'s wedding. Is anyone there?”</div>',cap:"<b>The problem:</b> after hours, this call used to hit voicemail — and most patients never leave one. They just call the next practice in the morning."},
-{t:12,title:"Answered in seconds — by Deskly AI",html:'<div class="who">Deskly AI · answers instantly</div><div class="bubble ai">“You\'ve reached Bright Smile Dental — I can help right now. A cleaning before the wedding, let\'s find you a time. Are mornings or afternoons better?”</div>',cap:"<b>No hold, no voicemail.</b> A natural voice answers on the first rings, at 9:47 PM exactly like 9:47 AM."},
-{t:24,title:"Insurance question — answered straight",html:'<div class="who">Patient</div><div class="bubble">“Before we book — do you take my insurance? I\'m on Delta Dental.”</div><div class="who" style="text-align:right">Deskly AI</div><div class="bubble ai">“Yes, we work with Delta Dental. I\'ll note it on your appointment so the team can verify your coverage before you come in.”</div>',cap:"<b>Honest by design:</b> it answers from the plans your practice accepts — and flags anything it can't verify instead of guessing."},
-{t:38,title:"Thursday, booked — into the real calendar",html:'<div class="who">Deskly AI</div><div class="bubble ai">“Thursday at 10:30 AM is open — shall I book it? … Done. You\'re confirmed for Thursday, and I\'ve sent you a text confirmation.”</div><div class="toast">🗓️ <span>Booked into the practice calendar — Cleaning · Thursday 10:30 AM · Delta Dental noted</span></div>',cap:"<b>Booked, not noted.</b> The appointment lands in the one shared calendar your whole team works from."},
-{t:50,title:"Tooth pain — triaged, and you know instantly",html:'<div class="who">Later that night · another patient</div><div class="bubble">“My tooth has been throbbing since dinner, and my cheek feels swollen.”</div><div class="who" style="text-align:right">Deskly AI</div><div class="bubble ai">“I\'m sorry you\'re in pain. Swelling means we should see you fast — I can get you in first thing at 8 AM. If breathing or swallowing gets difficult, please go to emergency care right away.”</div><div class="toast">🔔 <span>Owner notified instantly — urgent case booked 8:00 AM, triage summary attached</span></div>',cap:"<b>Emergencies handled with care:</b> urgent cases booked fast and flagged to you the second they happen — life-threatening signs go to 911 / ER first."}
+{t:0,title:"9:47 PM — the office is closed",
+texts:["Hi… I know you’re probably closed, but I really need a cleaning before my sister’s wedding. Is anyone there?"],offs:[0.6],
+html:'<div class="scene-flex"><div class="chars"><div class="char">'+SVG_PATIENT+'<div class="role">Patient · at home</div></div></div><div class="dialogue"><div class="who">Patient · calling after hours</div><div class="bubble"><span class="type" data-k="0"></span></div></div></div>',
+cap:"<b>The problem:</b> after hours, this call used to hit voicemail — and most patients never leave one. They just call the next practice in the morning."},
+{t:12,title:"Answered in seconds — by Deskly AI",
+texts:["You’ve reached Bright Smile Dental — I can help right now. A cleaning before the wedding — let’s find you a time. Are mornings or afternoons better?"],offs:[0.5],
+html:'<div class="scene-flex"><div class="chars"><div class="char">'+SVG_AI+'<div class="role">Deskly AI · receptionist</div></div></div><div class="dialogue"><div class="who">Deskly AI · answers instantly</div><div class="bubble ai"><span class="type" data-k="0"></span></div></div></div>',
+cap:"<b>No hold, no voicemail.</b> A natural voice answers on the first rings, at 9:47 PM exactly like 9:47 AM."},
+{t:24,title:"Insurance question — answered straight",
+texts:["Before we book — do you take my insurance? I’m on Delta Dental.","Yes, we work with Delta Dental. I’ll note it on your appointment so the team can verify your coverage before you come in."],offs:[0.4,3.6],
+html:'<div class="scene-flex"><div class="chars"><div class="char">'+SVG_PATIENT+'<div class="role">Patient</div></div><div class="char">'+SVG_AI+'<div class="role">Deskly AI</div></div></div><div class="dialogue"><div class="who">Patient</div><div class="bubble"><span class="type" data-k="0"></span></div><div class="who" style="text-align:right;margin-top:10px">Deskly AI</div><div class="bubble ai"><span class="type" data-k="1"></span></div></div></div>',
+cap:"<b>Honest by design:</b> it answers from the plans your practice accepts — and flags anything it can’t verify instead of guessing."},
+{t:38,title:"Thursday, booked — into the real calendar",
+texts:["Thursday at 10:30 AM is open — shall I book it? … Done. You’re confirmed for Thursday, and I’ve sent you a text confirmation."],offs:[0.4],
+html:'<div class="scene-flex"><div class="chars"><div class="char wide">'+SVG_CAL+'<div class="role">Practice calendar</div></div></div><div class="dialogue"><div class="who">Deskly AI</div><div class="bubble ai"><span class="type" data-k="0"></span></div><div class="toast" style="animation-delay:4.6s">🗓️ <span>Booked into the practice calendar — Cleaning · Thursday 10:30 AM · Delta Dental noted</span></div></div></div>',
+cap:"<b>Booked, not noted.</b> The appointment lands in the one shared calendar your whole team works from."},
+{t:50,title:"Tooth pain — triaged, and you know instantly",
+texts:["My tooth has been throbbing since dinner, and my cheek feels swollen.","I’m sorry you’re in pain. Swelling means we should see you fast — I can get you in first thing at 8 AM. If breathing or swallowing gets difficult, please go to emergency care right away."],offs:[0.4,3.4],
+html:'<div class="scene-flex"><div class="chars"><div class="char">'+SVG_PAIN+'<div class="role">Patient · in pain</div></div><div class="char">'+SVG_OWNER+'<div class="role">You · the owner</div></div></div><div class="dialogue"><div class="who">Later that night · another patient</div><div class="bubble"><span class="type" data-k="0"></span></div><div class="who" style="text-align:right;margin-top:10px">Deskly AI</div><div class="bubble ai"><span class="type" data-k="1"></span></div><div class="toast" style="animation-delay:5.5s">🔔 <span>Owner notified instantly — urgent case booked 8:00 AM, triage summary attached</span></div></div></div>',
+cap:"<b>Emergencies handled with care:</b> urgent cases booked fast and flagged to you the second they happen — life-threatening signs go to 911 / ER first."}
 ];
-var stage=document.getElementById('stage'),prog=document.getElementById('prog'),timeLabel=document.getElementById('timeLabel'),playBtn=document.getElementById('playBtn'),chaptersEl=document.getElementById('chapters');
-var DUR=60,elapsed=0,playing=false,timer=null,curScene=-1;
+var ENDHTML='<div class="scene active"><div class="endcard"><div class="endring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h4>That call could have been a lost patient.</h4><p>Instead it was answered, booked, and in your calendar — at 9:47 PM, with nobody sitting at the front desk.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-white" href="tel:+18604748085">📞 Call the live demo · +1 (860) 474-8085</a><button class="chapter" type="button" data-restart="1">↺ Watch again</button></div></div></div>';
+var stage=document.getElementById('stage'),prog=document.getElementById('prog'),timeLabel=document.getElementById('timeLabel'),playBtn=document.getElementById('playBtn'),chaptersEl=document.getElementById('chapters'),startHint=document.getElementById('startHint'),muteBtn=document.getElementById('muteBtn');
+var DUR=60,elapsed=0,playing=false,timer=null,curScene=-2,lastTypeTotal=-1;
+/* ----- Sound effects (Web Audio, synthesized — no audio files) ----- */
+var AC=null,muted=false;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}return AC}
+function tone(freq,dur,type,peak,when,slide){if(!AC||muted)return;var t=AC.currentTime+(when||0);var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak||0.05,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.08)}
+function sfxRing(){tone(440,0.85,'sine',0.026);tone(480,0.85,'sine',0.026)}
+function sfxBeep(){tone(880,0.13,'sine',0.05);tone(1318,0.18,'sine',0.034,0.1)}
+function sfxChime(){tone(1318,0.35,'sine',0.05);tone(1760,0.5,'sine',0.042,0.09)}
+function sfxDing(){tone(1568,0.5,'sine',0.055);tone(2093,0.6,'sine',0.028,0.07)}
+function sfxClick(){tone(1400+Math.random()*500,0.02,'square',0.011)}
+var SFX=[{t:0.4,f:sfxRing},{t:3.0,f:sfxRing},{t:12.3,f:sfxBeep},{t:41.6,f:sfxChime},{t:55.5,f:sfxDing}];
+var fired={};
+function markFired(){fired={};for(var i=0;i<SFX.length;i++){if(SFX[i].t<=elapsed)fired[i]=1}}
+/* ----- Player ----- */
 scenes.forEach(function(s,i){var b=document.createElement('button');b.className='chapter';b.textContent=(i+1)+'. '+s.title.split('—')[0].trim();b.onclick=function(){seek(s.t)};chaptersEl.appendChild(b)});
-function render(){var idx=0;scenes.forEach(function(s,i){if(elapsed>=s.t)idx=i});
- if(idx!==curScene){curScene=idx;stage.innerHTML='<div class="scene active"><div style="font-family:Fraunces,serif;font-size:1.25rem;margin-bottom:14px">'+scenes[idx].title+'</div>'+scenes[idx].html+'<div class="caption">'+scenes[idx].cap+'</div></div>';
-  Array.prototype.forEach.call(chaptersEl.children,function(c,i){c.classList.toggle('on',i===idx)})}
+function updateType(idx){
+ if(idx<0||idx>=scenes.length)return;var s=scenes[idx],total=0;
+ var els=stage.querySelectorAll('.type');
+ for(var j=0;j<els.length;j++){var el=els[j],k=+el.getAttribute('data-k'),full=s.texts[k],off=s.offs[k]||0;
+  var n=Math.floor((elapsed-s.t-off)*32);if(n<0)n=0;if(n>full.length)n=full.length;total+=n;
+  var hasCursor=!!el.querySelector('.typecursor');
+  if(el.textContent!==full.slice(0,n)||(n<full.length)!==hasCursor){el.textContent=full.slice(0,n);if(n<full.length){var c=document.createElement('span');c.className='typecursor';el.appendChild(c)}}}
+ if(playing&&lastTypeTotal>=0&&total>lastTypeTotal)sfxClick();
+ lastTypeTotal=total}
+function render(){var idx=-1,i;
+ if(elapsed>=DUR){idx=99}else{for(i=0;i<scenes.length;i++){if(elapsed>=scenes[i].t)idx=i}}
+ if(idx!==curScene){curScene=idx;lastTypeTotal=-1;
+  if(idx===99){stage.innerHTML=ENDHTML}
+  else{var s=scenes[idx];stage.innerHTML='<div class="scene active"><div class="scene-title">'+s.title+'</div>'+s.html+'<div class="caption">'+s.cap+'</div></div>'}
+  Array.prototype.forEach.call(chaptersEl.children,function(c,i2){c.classList.toggle('on',i2===idx)})}
+ updateType(idx);
  prog.style.width=(elapsed/DUR*100)+'%';timeLabel.textContent='0:'+String(Math.floor(elapsed)).padStart(2,'0')+' / 1:00'}
-function tick(){elapsed+=0.25;if(elapsed>=DUR){elapsed=DUR;pause()}render()}
-function play(){if(elapsed>=DUR)elapsed=0;playing=true;playBtn.textContent='⏸';timer=setInterval(tick,250)}
+function tick(){var prev=elapsed;elapsed+=0.25;if(elapsed>=DUR)elapsed=DUR;
+ for(var i=0;i<SFX.length;i++){if(!fired[i]&&prev<SFX[i].t&&elapsed>=SFX[i].t){fired[i]=1;SFX[i].f()}}
+ if(elapsed>=DUR)pause();
+ render()}
+function play(){ac();if(elapsed>=DUR){elapsed=0;fired={};curScene=-2}playing=true;playBtn.textContent='⏸';startHint.classList.add('hide');clearInterval(timer);timer=setInterval(tick,250)}
 function pause(){playing=false;playBtn.textContent='▶';clearInterval(timer)}
-function seek(t){elapsed=t;curScene=-1;render()}
+function seek(t){elapsed=Math.max(0,Math.min(DUR,t));markFired();curScene=-2;render()}
+function restart(){fired={};seek(0);startHint.classList.add('hide');if(!playing)play()}
 playBtn.onclick=function(){playing?pause():play()};
+document.getElementById('restartBtn').onclick=restart;
+muteBtn.onclick=function(){muted=!muted;muteBtn.textContent=muted?'🔇':'🔊';muteBtn.setAttribute('aria-pressed',muted?'true':'false');muteBtn.setAttribute('aria-label',muted?'Unmute sound effects':'Mute sound effects')};
+startHint.onclick=function(){play()};
+stage.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-restart]'):null;if(b)restart()});
 document.getElementById('progWrap').onclick=function(e){var r=this.getBoundingClientRect();seek(Math.round((e.clientX-r.left)/r.width*DUR))};
 render();
-/* Auto-start when VSL scrolls into view (once) */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&elapsed===0){play();io.disconnect()}})},{threshold:.35});io.observe(document.querySelector('.vsl'))}
 /* ---------- Calculator ---------- */
 var rC=document.getElementById('rCalls'),rM=document.getElementById('rMiss'),rV=document.getElementById('rVal');
 function calc(){var c=+rC.value,m=+rM.value,v=+rV.value;
