@@ -35,6 +35,31 @@ html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
 html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
 .nav-actions{display:flex;align-items:center;gap:10px;flex:none}
 @media(max-width:520px){.nav-actions .btn-call{padding:9px 14px;font-size:.92rem}}
+/* Hamburger button + animated mobile menu */
+.menu-btn{display:none;width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0;position:relative}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:top .32s ease,transform .32s ease,opacity .2s ease}
+.menu-btn span:nth-child(1){top:15px}
+.menu-btn span:nth-child(2){top:21px}
+.menu-btn span:nth-child(3){top:27px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(.3)}
+.menu-btn[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media(max-width:819px){.menu-btn{display:block}}
+.mobile-menu{overflow:hidden;max-height:0;transition:max-height .42s ease}
+.mobile-menu.open{max-height:520px}
+.mobile-menu nav{display:flex;flex-direction:column;padding:4px 0 16px}
+.mobile-menu a.mlink{display:flex;align-items:center;min-height:48px;padding:12px 4px;font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-menu.open a.mlink{animation:mlinkIn .36s ease both}
+.mobile-menu.open a.mlink:nth-child(1){animation-delay:.04s}
+.mobile-menu.open a.mlink:nth-child(2){animation-delay:.09s}
+.mobile-menu.open a.mlink:nth-child(3){animation-delay:.14s}
+.mobile-menu.open a.mlink:nth-child(4){animation-delay:.19s}
+.mobile-menu.open a.mlink:nth-child(5){animation-delay:.24s}
+.mobile-menu .mm-cta{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.mobile-menu.open .mm-cta{animation:mlinkIn .36s ease .29s both}
+@keyframes mlinkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mobile-menu .mm-cta .btn{width:100%}
+@media(min-width:820px){.mobile-menu{display:none}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Libre Franklin",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 img{max-width:100%;display:block}a{color:var(--green)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -159,8 +184,78 @@ details p{color:var(--muted);margin:0 0 14px}
 footer{padding:36px 0 90px;color:var(--muted);font-size:.93rem}
 .sticky-call{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;gap:10px}
 .sticky-call a{flex:1}
-@media(max-width:759px){body{padding-bottom:84px}}
+@media(max-width:759px){body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
 @media(min-width:760px){.sticky-call{display:none}}
+/* ---------- Mobile responsiveness overhaul ---------- */
+html,body{overflow-x:clip}
+section[id]{scroll-margin-top:88px}
+@media(max-width:1159px){.nav{padding-left:20px;padding-right:20px}.hero{padding-left:20px;padding-right:20px}}
+@media(max-width:640px){
+.wrap{padding:0 16px}
+h1{font-size:2.12rem;line-height:1.1}
+h2{font-size:1.7rem;line-height:1.14}
+.lead{font-size:1.03rem}
+section{padding:40px 0}
+.nav{gap:10px;padding-top:10px;padding-bottom:10px;padding-left:16px;padding-right:16px}
+.logo{font-size:1.08rem}
+.logo-mark{width:36px;height:36px}
+.nav-actions .btn-call{display:none}
+.hero{padding-top:32px;padding-bottom:20px;padding-left:16px;padding-right:16px}
+.hero-grid{gap:26px}
+.pill{font-size:.78rem;padding:6px 11px;max-width:100%}
+.cta-row{flex-direction:column;gap:10px;margin:20px 0 8px}
+.cta-row .btn{width:100%;padding:13px 16px;font-size:.98rem;text-align:center;white-space:normal}
+.try{font-size:.92rem}
+.demo-card{padding:14px;margin-top:14px}
+.chip{font-size:.82rem;padding:8px 11px}
+.hero-img{border-radius:18px}
+.vsl{border-radius:22px;padding:18px 14px}
+.vsl-head{gap:8px;margin-bottom:12px}
+.vsl-head h3{font-size:1.26rem}
+.live-tag{font-size:.73rem;padding:5px 10px}
+.stage{min-height:560px;padding:16px 14px 24px;border-radius:16px}
+.starthint{border-radius:16px;font-size:1.05rem;padding:0 18px;text-align:center}
+.starthint span{font-size:.8rem}
+.scene-title{font-size:1.1rem;margin-bottom:10px}
+.bubble{max-width:100%;font-size:.96rem;padding:12px 14px;margin-bottom:10px}
+.bubble.ai{max-width:100%}
+.caption{font-size:.92rem;padding:11px 12px;margin-top:12px}
+.toast{font-size:.9rem;padding:11px 12px}
+.controls{gap:10px;margin-top:14px}
+.playbtn{width:52px;height:52px}
+.ctrlbtn{width:44px;height:44px}
+.progress{flex:1 1 100%;order:5;min-width:0;height:10px}
+.chapters{gap:7px;margin-top:12px}
+.chapter{min-height:44px;padding:10px 12px;font-size:.82rem}
+.vsl a.btn{max-width:100%;white-space:normal;text-align:center}
+.endcard{padding:18px 2px 92px}
+.endcard h4{font-size:1.3rem}
+.endcard p{font-size:.95rem}
+.endcard .btn{width:100%;white-space:normal;text-align:center}
+.endcard .chapter{width:100%;min-height:48px}
+.stats,.steps,.feats{gap:12px}
+.stat,.step,.feat{padding:20px}
+.stat b{font-size:1.8rem}
+.split{gap:22px}
+.split img{border-radius:18px}
+.calc{padding:20px 16px;gap:20px;border-radius:20px}
+input[type=range]{min-height:44px}
+.result{padding:20px 16px}
+.result b{font-size:2.05rem}
+.result .btn{width:100%;white-space:normal;text-align:center}
+details{padding:6px 14px}
+summary{min-height:48px;padding:14px 0;font-size:.98rem}
+.final{border-radius:22px;padding:28px 18px}
+.final .btn{width:100%;white-space:normal;text-align:center}
+footer{padding:32px 0 calc(120px + env(safe-area-inset-bottom,0px))}
+.sticky-call{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.sticky-call .btn{min-height:50px;padding:12px 8px;font-size:.94rem;white-space:normal;text-align:center}
+}
+@media(max-width:380px){
+.char{width:86px}.char.wide{width:122px}
+.stage{min-height:580px}
+h1{font-size:1.98rem}
+}
 .reveal{opacity:0;transform:translateY(18px);transition:.6s ease}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -175,8 +270,21 @@ footer{padding:36px 0 90px;color:var(--muted);font-size:.93rem}
 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
 </button>
 <a class="btn btn-call" style="min-height:44px;padding:9px 18px" href="mailto:syedzamanhaider8@gmail.com?subject=Live%20demo%20%E2%80%94%20Deskly%20AI%20for%20Dental">Book a 15-min demo</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
 </div>
-</div></header>
+</div>
+<div class="mobile-menu" id="mobileMenu"><div class="wrap"><nav aria-label="Mobile">
+<a class="mlink" href="#vsl">Watch it work</a>
+<a class="mlink" href="#how">How it works</a>
+<a class="mlink" href="#features">Features</a>
+<a class="mlink" href="#calculator">Calculator</a>
+<a class="mlink" href="#faq">FAQ</a>
+<div class="mm-cta">
+<a class="btn btn-call" href="tel:+18604748085">📞 Call the live demo · +1 (860) 474-8085</a>
+<a class="btn btn-ghost" href="mailto:syedzamanhaider8@gmail.com?subject=Live%20demo%20%E2%80%94%20Deskly%20AI%20for%20Dental">Book a 15-min demo</a>
+</div>
+</nav></div></div>
+</header>
 
 <main id="top">
 <div class="wrap hero"><div class="hero-grid">
@@ -305,6 +413,17 @@ footer{padding:36px 0 90px;color:var(--muted);font-size:.93rem}
 <script>
 /* ---------- Theme toggle ---------- */
 (function(){var btn=document.getElementById('themeToggle');if(!btn)return;function sync(){var dark=document.documentElement.getAttribute('data-theme')==='dark';btn.setAttribute('aria-pressed',dark?'true':'false');var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.setAttribute('content',dark?'dark':'light');}sync();btn.addEventListener('click',function(){var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('deskly-theme',next);}catch(e){}sync();});})();
+/* ---------- Mobile menu (animated hamburger) ---------- */
+(function(){var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');if(!btn||!menu)return;
+try{menu.inert=true}catch(e){}
+function closeMenu(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');try{menu.inert=true}catch(e){}}
+function openMenu(){menu.classList.add('open');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Close menu');try{menu.inert=false}catch(e){}}
+btn.addEventListener('click',function(e){e.stopPropagation();if(menu.classList.contains('open')){closeMenu()}else{openMenu()}});
+var links=menu.querySelectorAll('a');for(var i=0;i<links.length;i++){links[i].addEventListener('click',closeMenu)}
+document.addEventListener('click',function(e){if(menu.classList.contains('open')&&e.target&&e.target.closest&&!e.target.closest('header')){closeMenu()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu()}});
+window.addEventListener('resize',function(){if(window.innerWidth>=820){closeMenu()}});
+})();
 /* ---------- VSL player : character-animated story with sound effects ---------- */
 var SVG_PATIENT='<svg viewBox="0 0 140 150" aria-hidden="true"><circle cx="118" cy="16" r="8" fill="#F7E8B0"/><circle class="twinkle" cx="16" cy="14" r="2" fill="#DFF3E7"/><circle class="twinkle" cx="34" cy="27" r="1.6" fill="#DFF3E7" style="animation-delay:.7s"/><circle class="twinkle" cx="102" cy="36" r="1.6" fill="#DFF3E7" style="animation-delay:1.2s"/><g class="bob"><path d="M36 150 L36 120 Q36 94 70 94 Q104 94 104 120 L104 150 Z" fill="#5B84AE"/><rect x="62" y="79" width="16" height="18" rx="6" fill="#E9B98D"/><circle cx="70" cy="55" r="27" fill="#F2C29B"/><path d="M42 57 Q39 23 70 22 Q101 23 98 57 L89 57 Q93 38 70 37 Q47 38 51 57 Z" fill="#4A3226"/><path d="M43 52 h9 v32 q-9 3 -9 -7 Z" fill="#4A3226"/><circle class="blink" cx="60" cy="56" r="2.8" fill="#20302A"/><circle class="blink" cx="80" cy="56" r="2.8" fill="#20302A"/><path d="M63 68 Q70 72.5 77 68" stroke="#B4703F" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="65" rx="4.5" ry="2.8" fill="#E89B7A" opacity=".45"/><path d="M97 113 Q110 103 113 88" stroke="#5B84AE" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M101 107 Q117 95 113 66" stroke="#F2C29B" stroke-width="11" fill="none" stroke-linecap="round"/><g class="shake"><rect x="103" y="35" width="14" height="26" rx="4" fill="#16241D" transform="rotate(16 110 48)"/><rect x="106.6" y="40" width="7" height="15" rx="1.6" fill="#8FE3B4" transform="rotate(16 110 48)"/></g><circle class="wave" cx="126" cy="28" r="7" fill="none" stroke="#8FE3B4" stroke-width="2.5"/><circle class="wave w2" cx="126" cy="28" r="7" fill="none" stroke="#8FE3B4" stroke-width="2.5"/></g></svg>';
 var SVG_AI='<svg viewBox="0 0 140 150" aria-hidden="true"><g class="bob"><path d="M36 150 L36 120 Q36 94 70 94 Q104 94 104 120 L104 150 Z" fill="#2E9E77"/><circle cx="70" cy="124" r="10.5" fill="#FFFFFF"/><text x="70" y="128.5" text-anchor="middle" font-size="10" font-weight="800" fill="#17684C">AI</text><rect x="62" y="79" width="16" height="18" rx="6" fill="#9C6B3F"/><circle cx="70" cy="55" r="27" fill="#B07B4F"/><circle cx="70" cy="25" r="9" fill="#2B2118"/><path d="M43 57 Q42 27 70 26 Q98 27 97 57 Q90 40 70 39 Q50 40 43 57 Z" fill="#2B2118"/><path d="M41 52 Q41 23 70 23 Q99 23 99 52" stroke="#16241D" stroke-width="6" fill="none"/><rect x="34" y="47" width="12" height="19" rx="5.5" fill="#16241D"/><rect x="94" y="47" width="12" height="19" rx="5.5" fill="#16241D"/><path d="M100 66 Q100 83 81 84" stroke="#16241D" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="78" cy="84" r="4.2" fill="#16241D"/><circle class="blink" cx="60" cy="56" r="2.8" fill="#20302A"/><circle class="blink" cx="80" cy="56" r="2.8" fill="#20302A"/><ellipse class="mouthtalk" cx="70" cy="69" rx="5.5" ry="4" fill="#6E3418"/><ellipse cx="52" cy="65" rx="4.5" ry="2.8" fill="#8A5A30" opacity=".5"/><ellipse cx="88" cy="65" rx="4.5" ry="2.8" fill="#8A5A30" opacity=".5"/></g></svg>';
